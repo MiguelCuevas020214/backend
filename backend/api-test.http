@@ -1,0 +1,181 @@
+
+
+
+
+### Login como administrador
+POST http://localhost:3001/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "8470@gmail.com",
+  "password": "admin123"
+}
+
+
+GET 
+
+POST http://localhost:3001/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "admin",
+  "email": "8470@gmail.com",
+  "password": "admin123",
+  "role": "admin",
+  "bio": "Fundador y guía principal de Viaje Directo",
+  "imageUrl": "https://example.com/8470.jpg",
+  "linkedin": "https://linkedin.com/in/Josmar",
+  "order": 1
+}
+
+
+POST http://localhost:3001/api/company-settings
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsImVtYWlsIjoiODQ3MEBnbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjM1NzkzNDgsImV4cCI6MTc2NDE4NDE0OH0.pZVRIIplAxmZio4_2qB-Ns7nUkin36QKf7WnPbcZjoo
+
+{
+  "settingKey": "whatsapp_number",
+  "settingValue": "+521234567890",
+  "description": "Número de WhatsApp para reservas",
+  "category": "contact"
+}
+
+POST http://localhost:3001/api/reviews
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiODQ3MEBnbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjM1ODgyMzksImV4cCI6MTc2NDE5MzAzOX0.wx_MOFRB5YbU0tQHI7Hi8ysKla8R4orb1n6EHNzaRXQ
+Content-Type: application/json
+
+{
+  "tourId": 1,
+  "rating": 5,
+  "title": "Adrenalina pura",
+  "content": "Los guías son súper profesionales y te hacen sentir seguro todo el tiempo.",
+  "date": "2025-11-01",
+  "userLocation": "Monterrey, NL",
+  "verified": true
+}
+
+POST http://localhost:3001/api/reviews/4/reply
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiODQ3MEBnbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjM1ODgyMzksImV4cCI6MTc2NDE5MzAzOX0.wx_MOFRB5YbU0tQHI7Hi8ysKla8R4orb1n6EHNzaRXQ
+Content-Type: application/json
+
+{
+  "reply": "Gracias por tu comentario. Nos alegra que hayas disfrutado la experiencia."
+}
+
+
+POST http://localhost:3001/api/company-stats
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiODQ3MEBnbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjMwODgzNzMsImV4cCI6MTc2MzY5MzE3M30.Gu9qHH3WWOaSi1MAfWR-o6M9NjrtK4qQG2pYR1koeNU
+Content-Type: application/json
+
+{ 
+  "value": "200+", 
+  "label": "Proyectos Completados", 
+  "order": 3 
+}
+
+get http://localhost:3001/api/payment-methods
+
+get http://localhost:3001/api/tours
+
+get http://localhost:3001/api/reviews
+
+GET http://localhost:3001/api/users
+
+PUT http://localhost:3001/api/tours/43
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiODQ3MEBnbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjM5MjA3MDMsImV4cCI6MTc2NDUyNTUwM30.pNexlZ8XeRALhD4E8hw8H-g1bJWDvKjM37uvjSG_QmE
+Content-Type: application/json
+
+{
+  "isPopular": true,
+  "popularOrder": 1
+}
+
+GET http://localhost:3001/api/tours?isPopular=true
+
+DELETE http://localhost:3001/api/tours/41
+Authorization : Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiODQ3MEBnbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjM5MjA3MDMsImV4cCI6MTc2NDUyNTUwM30.pNexlZ8XeRALhD4E8hw8H-g1bJWDvKjM37uvjSG_QmE
+GET http://localhost:3001/api/reviews?tourId=38
+
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiODQ3MEBnbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjMwODgzNzMsImV4cCI6MTc2MzY5MzE3M30.Gu9qHH3WWOaSi1MAfWR-o6M9NjrtK4qQG2pYR1koeNU
+Content-Type: application/json
+
+{
+  "title": "Experiencia",
+  "description": "Guías locales con pasión por México",
+  "icon": "star",
+  "order": 1
+}
+
+POST http://localhost:3001/api/tours/29/rate
+Content-Type: application/json
+
+{
+  "rating": 5
+}
+
+
+POST http://localhost:3001/api/company-values
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiODQ3MEBnbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjMwODgzNzMsImV4cCI6MTc2MzY5MzE3M30.Gu9qHH3WWOaSi1MAfWR-o6M9NjrtK4qQG2pYR1koeNU
+Content-Type: application/json
+
+{
+  "title": "Sostenibilidad",
+  "description": "Viajes responsables con el planeta",
+  "icon": "leaf",
+  "order": 2
+}
+
+POST http://localhost:3001/api/company-values
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiODQ3MEBnbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjMwODgzNzMsImV4cCI6MTc2MzY5MzE3M30.Gu9qHH3WWOaSi1MAfWR-o6M9NjrtK4qQG2pYR1koeNU
+Content-Type: application/json
+
+{
+  "title": "Seguridad",
+  "description": "Tu bienestar es nuestra prioridad en cada aventura",
+  "icon": "shield",
+  "order": 4
+}
+
+
+
+post http://localhost:3001/api/about-sections
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiODQ3MEBnbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjMwODgzNzMsImV4cCI6MTc2MzY5MzE3M30.Gu9qHH3WWOaSi1MAfWR-o6M9NjrtK4qQG2pYR1koeNU
+Content-Type: application/json
+
+{
+  "title": "Misión",
+  "content": "Conectar viajeros con experiencias culturales genuinas y sostenibles."
+}
+
+post http://localhost:3001/api/hero-sections
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiODQ3MEBnbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjMwODgzNzMsImV4cCI6MTc2MzY5MzE3M30.Gu9qHH3WWOaSi1MAfWR-o6M9NjrtK4qQG2pYR1koeNU
+Content-Type: application/json
+
+{
+  "title": "Descubre México como nunca",
+  "subtitle": "Tours únicos con guías locales apasionados",
+  "imageUrl": "https://example.com/hero-mexico.jpg"
+}
+
+
+
+POST http://localhost:3001/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Luis",
+  "email": "8458@gmail.com",
+  "password": "admin123",
+  "role": "team_member",
+  "bio": "Fundador y guía principal de Viaje Directo",
+  "imageUrl": "https://example.com/8470.jpg",
+  "linkedin": "https://linkedin.com/in/Josmar",
+  "order": 1
+}
+
+DELETE http://localhost:3001/api/tours/38
+Authorization : Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiODQ3MEBnbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjM5MjA3MDMsImV4cCI6MTc2NDUyNTUwM30.pNexlZ8XeRALhD4E8hw8H-g1bJWDvKjM37uvjSG_QmE
+
+
+
+  
